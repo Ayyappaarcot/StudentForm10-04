@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+@keyframes popup {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  60%{
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-popup {
+  animation: popup 0.3s ease;
+}
+/* circle animation */
+.circle {
+  stroke-dasharray: 157;
+  stroke-dashoffset: 157;
+  animation: drawCircle 0.6s ease forwards;
+}
+ 
+@keyframes drawCircle {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+ 
+/* check animation */
+.check {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: drawCheck 0.4s ease forwards;
+  animation-delay: 0.6s;
+}
+ 
+@keyframes drawCheck {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
