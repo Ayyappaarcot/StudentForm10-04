@@ -1503,7 +1503,7 @@ class SendOTPView(APIView):
 
         # Generate OTP
         otp = random.randint(100000, 999999)
-
+        print("OTP:", otp)
         # Store OTP
         otp_store[phone] = otp
 
