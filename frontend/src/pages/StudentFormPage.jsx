@@ -9072,10 +9072,7 @@ const RadioGroup = memo(({
   error
 }) => {
 
-  // const colorClasses = {
-  //   orange: 'text-orange-600 focus:ring-orange-500',
-  //   teal: 'text-teal-600 focus:ring-teal-500'
-  // }
+ 
   const colorClasses = {
   orange: 'text-red-700 focus:ring-red-600',
   teal: 'text-red-700 focus:ring-red-600'
@@ -9122,13 +9119,7 @@ RadioGroup.displayName = 'RadioGroup'
 // Section Header Component
 // ============================================
 const SectionHeader = memo(({ number, title, colorClass }) => {
-  // const bgColors = {
-  //   blue: 'bg-blue-500',
-  //   green: 'bg-green-500',
-  //   purple: 'bg-purple-500',
-  //   orange: 'bg-orange-500',
-  //   teal: 'bg-teal-500'
-  // }
+ 
   const bgColors = {
   blue: 'bg-red-700',
   green: 'bg-red-700',
@@ -9309,38 +9300,14 @@ const LoginScreen = memo(({
 
   <div className="grid grid-cols-1 md:grid-cols-2 max-w-6xl w-full min-h-[500px] bg-white rounded-3xl shadow-2xl overflow-hidden">
 
-    {/* LEFT SIDE */}
-    {/* <div className="bg-red-600 text-white p-10 flex flex-col justify-between">
 
-      <div>
-        <h1 className="text-4xl font-bold mb-6">
-          Hai Calon <br/> Mahasiswa Baru!
-        </h1>
-
-        <p className="text-sm opacity-90">
-          Kami yakin bahwa setiap individu memiliki potensi unik yang dapat
-          dikembangkan dan diperluas.
-        </p>
-
-        <button className="mt-6 bg-white text-red-600 px-6 py-2 rounded-full font-semibold">
-          Register
-        </button>
-      </div>
-
-      <img
-        src="https://images.unsplash.com/photo-1607746882042-944635dfe10e"
-        className="w-72 mt-6"
-      />
-
-      <h2 className="font-bold text-xl">UB Universitas Bakrie</h2>
-
-    </div> */}
+    
     {/* LEFT SIDE */}
 <div className="relative bg-red-600 text-white p-12 flex flex-col justify-between overflow-hidden">
 
   <div className="z-10">
     <h1 className="text-4xl font-bold mb-6">
-     Student  <br/> Registration Form
+     Hi! <br/> Hello...
     </h1>
 
   
@@ -9360,13 +9327,13 @@ const LoginScreen = memo(({
     <div className="relative p-12 flex flex-col justify-center h-full">
 
   {/* LOGO TOP RIGHT */}
-  <div className="absolute top-6 right-8 text-xl font-bold">
+  <div className="absolute top-6 right-8 text-4xl font-bold">
     <span className="text-blue-500">Just</span>
     <span className="text-red-500">Klick</span>
   </div>
 
   {/* LOGIN CONTENT */}
-  <h2 className="text-4xl text-center font-bold text-red-600 mb-4">
+  <h2 className="text-2xl text-center font-bold text-red-600 mb-4">
 Student Registration Form
   </h2>
 
@@ -9397,7 +9364,12 @@ Student Registration Form
 
       <div className="text-sm text-gray-500 text-center mb-4">
         {!canResend ? (
-          <p>Resend OTP in {otpTimer}s</p>
+          // <p>Resend OTP in {otpTimer}s</p>
+          // <p>Resend OTP in {Math.ceil(otpTimer / 60)} min</p>
+          <p>
+  Resend OTP in {Math.floor(otpTimer / 60)}:
+  {(otpTimer % 60).toString().padStart(2, "0")}
+</p>
         ) : (
           <button onClick={onContinue} className="text-red-600 font-semibold">
             Resend OTP
@@ -10041,7 +10013,7 @@ function App({ directOpen = false }) {
   const [otp, setOtp] = useState("")
   const [showOtpInput, setShowOtpInput] = useState(false)
     // ✅ ADD HERE
-  const [otpTimer, setOtpTimer] = useState(60)
+  const [otpTimer, setOtpTimer] = useState(600)
   const [canResend, setCanResend] = useState(false)
   // 👇 ADD THIS BLOCK HERE
   useEffect(() => {
@@ -10146,7 +10118,7 @@ const handleContinue = useCallback(async () => {
       throw new Error(data.message || "Failed to send OTP")
     }
 
-    alert("OTP sent successfully")
+    // alert("OTP sent successfully")
 
     dispatchForm({
       type: "SET_FIELD",
@@ -10157,7 +10129,7 @@ const handleContinue = useCallback(async () => {
     // next step will be OTP screen
   
     setShowOtpInput(true)
-    setOtpTimer(60)
+    setOtpTimer(600)
 setCanResend(false)
 
   } catch (err) {
@@ -10197,7 +10169,7 @@ const handleVerifyOtp = async () => {
       return
     }
 
-    alert("OTP verified successfully")
+    // alert("OTP verified successfully")
 
     setShowOtpInput(false)
     setShowForm(true)

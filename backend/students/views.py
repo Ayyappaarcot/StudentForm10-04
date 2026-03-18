@@ -1450,6 +1450,430 @@ def download_students_excel(request):
 
 # views.py
 
+# import requests
+# import random
+# import time
+# from datetime import datetime
+# from rest_framework.views import APIView
+# from rest_framework.response import Response
+
+# # OTP storage (temporary in memory)
+# otp_store = {}
+# otp_attempts = {}
+
+
+# class SendOTPView(APIView):
+
+#     def post(self, request):
+
+#         phone = request.data.get("phone")
+
+#         if not phone:
+#             return Response({"message": "Phone required"}, status=400)
+
+#         now = time.time()
+
+#         # Initialize attempt tracking
+#         if phone not in otp_attempts:
+#             otp_attempts[phone] = {
+#                 "count": 0,
+#                 "last_sent": 0,
+#                 "date": datetime.now().date()
+#             }
+
+#         data = otp_attempts[phone]
+
+#         # Reset attempts next day
+#         if data["date"] != datetime.now().date():
+#             data["count"] = 0
+#             data["date"] = datetime.now().date()
+
+#         # Daily OTP limit
+#         if data["count"] >= 3:
+#             return Response({
+#                 "message": "OTP limit reached. Try again tomorrow."
+#             }, status=429)
+
+#         # 60 second resend restriction
+#         if now - data["last_sent"] < 60:
+#             remaining = int(60 - (now - data["last_sent"]))
+#             return Response({
+#                 "message": f"Please wait {remaining} seconds before requesting OTP again"
+#             }, status=429)
+
+#         # Generate OTP
+#         # otp = random.randint(100000, 999999)
+#         # print("OTP:", otp)
+#         # Store OTP
+#         otp_store[phone] = otp
+
+#         data["count"] += 1
+#         data["last_sent"] = now
+
+#         # IMPORTANT: Must match DLT template EXACTLY
+#         # message = f"Dear Client your code is {otp},Thank you for visiting our website for testing {otp} for SMS Service"
+#         message = f"Welcome to JustKlick. Your OTP for student registration is {otp}. Valid for 10 minutes. Do not share this OTP with anyone."
+#         # SMS API parameters
+#         params = {
+#             "key": "5a560fe73df33",
+#             "type": "text",
+#             "contacts": f"91{phone}",
+#             "senderid": "WEBETA",
+#             "peid": "1201166400223088666",
+#             "templateid": "1607100000000376041",
+#             "msg": message
+#         }
+
+#         # Send SMS
+#         response = requests.get(
+#             "https://softsms.in/app/smsapi/index.php",
+#             params=params
+#         )
+
+#         print("SMS RESPONSE:", response.text)
+
+#         return Response({
+#             "message": "OTP sent successfully",
+#             "remaining_today": 3 - data["count"]
+#         })
+
+
+# class VerifyOTPView(APIView):
+
+#     def post(self, request):
+
+#         phone = request.data.get("phone")
+#         entered_otp = request.data.get("otp")
+
+#         real_otp = otp_store.get(phone)
+
+#         if real_otp and str(real_otp) == str(entered_otp):
+
+#             del otp_store[phone]
+
+#             return Response({
+#                 "status": "success",
+#                 "message": "OTP verified"
+#             })
+
+#         return Response({
+#             "status": "error",
+#             "message": "Invalid OTP"
+#         }, status=400)
+
+# import requests
+# import random
+# import time
+# from datetime import datetime
+# from rest_framework.views import APIView
+# from rest_framework.response import Response
+
+# # Temporary OTP storage
+# otp_store = {}
+# otp_attempts = {}
+
+# class SendOTPView(APIView):
+
+#     def post(self, request):
+
+#         phone = request.data.get("phone")
+
+#         if not phone:
+#             return Response({"message": "Phone required"}, status=400)
+
+#         now = time.time()
+
+#         if phone not in otp_attempts:
+#             otp_attempts[phone] = {
+#                 "count": 0,
+#                 "last_sent": 0,
+#                 "date": datetime.now().date()
+#             }
+
+#         data = otp_attempts[phone]
+
+#         if data["date"] != datetime.now().date():
+#             data["count"] = 0
+#             data["date"] = datetime.now().date()
+
+#         if data["count"] >= 3:
+#             return Response({"message": "OTP limit reached"}, status=429)
+
+#         if now - data["last_sent"] < 60:
+#             remaining = int(60 - (now - data["last_sent"]))
+#             return Response({"message": f"Wait {remaining} seconds"}, status=429)
+
+#         otp = random.randint(100000, 999999)
+#         print("OTP:", otp)
+
+#         otp_store[phone] = otp
+#         data["count"] += 1
+#         data["last_sent"] = now
+
+#         # message = f"Welcome to JustKlick. Your OTP for student registration is {otp}. Valid for 10 minutes. Do not share this OTP with anyone."
+#         message = f"Welcome to JustKlick. Your OTP for student registration is {otp}. Valid for 10 minutes. Do not share this OTP with anyone."
+#         params = {
+#             "key": "69ba30c08c968",
+#             "type": "text",
+#             "contacts": f"91{phone}",
+#             "senderid": "JKLICK",
+#             "peid": "1201166400223088666",
+#             "templateid": "1607100000000376041",
+#             "msg": message
+#         }
+
+#         response = requests.get(
+#             "https://softsms.in/app/smsapi/index.php",
+#             params=params
+#         )
+
+#         print("SMS RESPONSE:", response.text)
+
+#         return Response({"message": "OTP sent successfully"})
+
+
+# class VerifyOTPView(APIView):
+
+#     def post(self, request):
+
+#         phone = request.data.get("phone")
+#         otp = request.data.get("otp")
+
+#         real_otp = otp_store.get(phone)
+
+#         if real_otp and str(real_otp) == str(otp):
+#             del otp_store[phone]
+#             return Response({"status": "success", "message": "OTP verified"})
+
+#         return Response({"status": "error", "message": "Invalid OTP"}, status=400)
+
+
+
+
+
+# import requests
+# import random
+# import time
+# from datetime import datetime
+# from urllib.parse import quote
+# from rest_framework.views import APIView
+# from rest_framework.response import Response
+
+
+# # Temporary OTP storage (memory)
+# otp_store = {}
+# otp_attempts = {}
+
+
+# class SendOTPView(APIView):
+
+#     def post(self, request):
+
+#         phone = request.data.get("phone")
+
+#         if not phone:
+#             return Response({"message": "Phone required"}, status=400)
+
+#         now = time.time()
+
+#         # Initialize attempt tracking
+#         if phone not in otp_attempts:
+#             otp_attempts[phone] = {
+#                 "count": 0,
+#                 "last_sent": 0,
+#                 "date": datetime.now().date()
+#             }
+
+#         data = otp_attempts[phone]
+
+#         # Reset attempts next day
+#         if data["date"] != datetime.now().date():
+#             data["count"] = 0
+#             data["date"] = datetime.now().date()
+
+#         # Daily limit
+#         if data["count"] >= 3:
+#             return Response({"message": "OTP limit reached"}, status=429)
+
+#         # 60 second restriction
+#         if now - data["last_sent"] < 60:
+#             remaining = int(60 - (now - data["last_sent"]))
+#             return Response({"message": f"Wait {remaining} seconds"}, status=429)
+
+#         # Generate OTP
+#         otp = random.randint(100000, 999999)
+#         print("OTP:", otp)
+
+#         # Store OTP
+#         otp_store[phone] = otp
+
+#         data["count"] += 1
+#         data["last_sent"] = now
+
+#         # Message must match template exactly
+#         # message = quote(
+#         #     f"Welcome to JustKlick. Your OTP for student registration is {otp}. Valid for 10 minutes. Do not share this OTP with anyone.sms"
+#         # )
+#         message = quote(
+#     f"Welcome to JustKlick. Your OTP for student registration is {otp}. Valid for 10 minutes. Do not share this OTP with anyone. sms"
+#         )
+
+#         params = {
+#             "key": "69ba30c08c968",
+#             "type": "text",
+#             "contacts": f"91{phone}",
+#             "senderid": "JKLICK",
+#             "peid": "1201166400223088666",
+#             "templateid": "1607100000000376041",
+#             "msg": message
+#         }
+
+#         response = requests.get(
+#             "https://softsms.in/app/smsapi/index.php",
+#             params=params
+#         )
+
+#         print("SMS RESPONSE:", response.text)
+
+#         return Response({
+#             "message": "OTP sent successfully"
+#         })
+
+
+# class VerifyOTPView(APIView):
+
+#     def post(self, request):
+
+#         phone = request.data.get("phone")
+#         entered_otp = request.data.get("otp")
+
+#         real_otp = otp_store.get(phone)
+
+#         if real_otp and str(real_otp) == str(entered_otp):
+
+#             del otp_store[phone]
+
+#             return Response({
+#                 "status": "success",
+#                 "message": "OTP verified"
+#             })
+
+#         return Response({
+#             "status": "error",
+#             "message": "Invalid OTP"
+#         }, status=400)
+
+
+# import requests
+# import random
+# import time
+# from datetime import datetime
+# from urllib.parse import quote
+# from rest_framework.views import APIView
+# from rest_framework.response import Response
+
+
+# # Temporary OTP storage (memory)
+# otp_store = {}
+# otp_attempts = {}
+
+
+# class SendOTPView(APIView):
+
+#     def post(self, request):
+
+#         phone = request.data.get("phone")
+
+#         if not phone:
+#             return Response({"message": "Phone required"}, status=400)
+
+#         now = time.time()
+
+#         # Initialize attempt tracking
+#         if phone not in otp_attempts:
+#             otp_attempts[phone] = {
+#                 "count": 0,
+#                 "last_sent": 0,
+#                 "date": datetime.now().date()
+#             }
+
+#         data = otp_attempts[phone]
+
+#         # Reset attempts next day
+#         if data["date"] != datetime.now().date():
+#             data["count"] = 0
+#             data["date"] = datetime.now().date()
+
+#         # Daily limit
+#         if data["count"] >= 3:
+#             return Response({"message": "OTP limit reached"}, status=429)
+
+#         # 60 second restriction
+#         if now - data["last_sent"] < 60:
+#             remaining = int(60 - (now - data["last_sent"]))
+#             return Response({"message": f"Wait {remaining} seconds"}, status=429)
+
+#         # Generate OTP
+#         otp = random.randint(100000, 999999)
+#         print("OTP:", otp)
+
+#         # Store OTP
+#         otp_store[phone] = otp
+#         data["count"] += 1
+#         data["last_sent"] = now
+
+#         # Message must match template exactly
+#         message = quote(
+#             f"Welcome to JustKlick. Your OTP for student registration is {otp}. Valid for 10 minutes. Do not share this OTP with anyone. sms"
+#         )
+
+#         params = {
+#             "key": "69ba30c08c968",
+#             "type": "text",
+#             "contacts": f"91{phone}",
+#             "senderid": "JKLICK",
+#             "peid": "1201166400223088666",
+#             "templateid": "1607100000000376041",
+#             "msg": message
+#         }
+
+#         response = requests.get(
+#             "https://softsms.in/app/smsapi/index.php",
+#             params=params
+#         )
+
+#         print("SMS RESPONSE:", response.text)
+
+#         return Response({
+#             "message": "OTP sent successfully"
+#         })
+
+
+# class VerifyOTPView(APIView):
+
+#     def post(self, request):
+
+#         phone = request.data.get("phone")
+#         entered_otp = request.data.get("otp")
+
+#         real_otp = otp_store.get(phone)
+
+#         if real_otp and str(real_otp) == str(entered_otp):
+
+#             del otp_store[phone]
+
+#             return Response({
+#                 "status": "success",
+#                 "message": "OTP verified"
+#             })
+
+#         return Response({
+#             "status": "error",
+#             "message": "Invalid OTP"
+#         }, status=400)
+
+
+
 import requests
 import random
 import time
@@ -1457,7 +1881,8 @@ from datetime import datetime
 from rest_framework.views import APIView
 from rest_framework.response import Response
 
-# OTP storage (temporary in memory)
+
+# Temporary storage (memory)
 otp_store = {}
 otp_attempts = {}
 
@@ -1471,9 +1896,11 @@ class SendOTPView(APIView):
         if not phone:
             return Response({"message": "Phone required"}, status=400)
 
+        print("PHONE:", phone)
+
         now = time.time()
 
-        # Initialize attempt tracking
+        # initialize attempts
         if phone not in otp_attempts:
             otp_attempts[phone] = {
                 "count": 0,
@@ -1483,58 +1910,53 @@ class SendOTPView(APIView):
 
         data = otp_attempts[phone]
 
-        # Reset attempts next day
+        # reset next day
         if data["date"] != datetime.now().date():
             data["count"] = 0
             data["date"] = datetime.now().date()
 
-        # Daily OTP limit
+        # daily limit
         if data["count"] >= 3:
-            return Response({
-                "message": "OTP limit reached. Try again tomorrow."
-            }, status=429)
+            return Response({"message": "OTP limit reached"}, status=429)
 
-        # 60 second resend restriction
+        # 60 second delay
         if now - data["last_sent"] < 60:
             remaining = int(60 - (now - data["last_sent"]))
-            return Response({
-                "message": f"Please wait {remaining} seconds before requesting OTP again"
-            }, status=429)
+            return Response({"message": f"Wait {remaining} seconds"}, status=429)
 
-        # Generate OTP
+        # generate OTP
         otp = random.randint(100000, 999999)
         print("OTP:", otp)
-        # Store OTP
+
         otp_store[phone] = otp
 
         data["count"] += 1
         data["last_sent"] = now
 
-        # IMPORTANT: Must match DLT template EXACTLY
-        message = f"Dear Client your code is {otp},Thank you for visiting our website for testing {otp} for SMS Service"
+        # message must match DLT template exactly
+        message = f"""Welcome to JustKlick. Your OTP for student registration is 
+{otp}
+. Valid for 10 minutes. Do not share this OTP with anyone. sms"""
 
-        # SMS API parameters
         params = {
-            "key": "5a560fe73df33",
+            "key": "69ba30c08c968",
             "type": "text",
             "contacts": f"91{phone}",
-            "senderid": "WEBETA",
+            "senderid": "JKLICK",
             "peid": "1201166400223088666",
-            "templateid": "1607100000000308660",
+            "templateid": "1607100000000376041",
             "msg": message
         }
 
-        # Send SMS
-        response = requests.get(
-            "https://softsms.in/app/smsapi/index.php",
-            params=params
-        )
+        url = "https://softsms.in/app/smsapi/index.php"
 
+        response = requests.get(url, params=params)
+
+        print("SMS URL:", response.url)
         print("SMS RESPONSE:", response.text)
 
         return Response({
-            "message": "OTP sent successfully",
-            "remaining_today": 3 - data["count"]
+            "message": "OTP sent successfully"
         })
 
 
@@ -1544,6 +1966,9 @@ class VerifyOTPView(APIView):
 
         phone = request.data.get("phone")
         entered_otp = request.data.get("otp")
+
+        if not phone or not entered_otp:
+            return Response({"message": "Phone and OTP required"}, status=400)
 
         real_otp = otp_store.get(phone)
 
@@ -1560,4 +1985,3 @@ class VerifyOTPView(APIView):
             "status": "error",
             "message": "Invalid OTP"
         }, status=400)
-
