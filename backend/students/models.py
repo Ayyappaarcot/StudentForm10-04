@@ -4,8 +4,6 @@ from django.db import models
 class Student(models.Model):
     full_name = models.CharField(max_length=255)
     father_name = models.CharField(max_length=255)
-    # email = models.EmailField(unique=True)
-    # email = models.EmailField(unique=True, null=True, blank=True)
     email = models.EmailField(null=True, blank=True)
     mobile_number = models.CharField(max_length=15)
     gender = models.CharField(max_length=10)

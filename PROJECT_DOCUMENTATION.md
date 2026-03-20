@@ -355,17 +355,17 @@ The file defines reusable presentational components:
 The student form uses `fetch` and posts sequentially to:
 
 ```text
-http://127.0.0.1:8000/api/students/personal/
-http://127.0.0.1:8000/api/students/academic/
-http://127.0.0.1:8000/api/students/course-interest/
-http://127.0.0.1:8000/api/students/future-plans/
-http://127.0.0.1:8000/api/students/additional/
+https://justklick.co.in/api/students/personal/
+https://justklick.co.in/api/students/academic/
+https://justklick.co.in/api/students/course-interest/
+https://justklick.co.in/api/students/future-plans/
+https://justklick.co.in/api/students/additional/
 ```
 
 Current base URL in code:
 
 ```javascript
-const API_BASE_URL = "http://127.0.0.1:8000/api/students"
+const API_BASE_URL = "https://justklick.co.in/api/students"
 ```
 
 Important note:
@@ -417,7 +417,7 @@ The admin UI is composed of:
 - Calls:
 
 ```text
-http://127.0.0.1:8000/api/students/admin/students/
+https://justklick.co.in/api/students/admin/students/
 ```
 
 - Falls back to local mock data if the API request fails.
@@ -506,7 +506,7 @@ python manage.py runserver
 Backend default URL:
 
 ```text
-http://127.0.0.1:8000/
+https://justklick.co.in/
 ```
 
 ### 6.2 Frontend local setup

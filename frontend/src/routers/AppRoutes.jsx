@@ -1,92 +1,111 @@
+
+
 // import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-// import AdminLayout from "../components/layout/AdminLayout";
+
 // import AdminDashboard from "../pages/AdminDashboard";
-// // import HomePage from "../pages/HomePage";
 // import StudentFormPage from "../pages/StudentFormPage";
+// import AdminLogin from "../pages/SuperAdminLogin";
 
 // function AppRoutes() {
+
+//   const isAdminLoggedIn = localStorage.getItem("superAdminAuth");
+
 //   return (
 //     <BrowserRouter>
 //       <Routes>
 
 //         {/* Student Form */}
 //         <Route path="/" element={<StudentFormPage />} />
-//         {/* <Route path="/home" element={<HomePage />} /> */}
 //         <Route path="/form" element={<StudentFormPage directOpen />} />
 
-//         {/* Admin Panel */}
-//         <Route path="/superadmin" element={<AdminLayout />}>
-//           <Route index element={<Navigate to="dashboard" replace />} />
+//         {/* Super Admin Login */}
+//         <Route path="/superadmin" element={<AdminLogin />} />
 
-//           <Route
-//             path="dashboard"
-//             element={
-//               <AdminDashboard
-//                 pageTitle="Dashboard"
-//                 description="Overview of all student records."
-//               />
-//             }
-//           />
+//         {/* Admin Pages */}
 
-//           <Route
-//             path="students"
-//             element={
-//               <AdminDashboard
-//                 pageTitle="Students"
-//                 description="View and manage all enrolled students."
-//               />
-//             }
-//           />
+//         <Route
+//           path="/superadmin/dashboard"
+//           element={
+//             isAdminLoggedIn
+//               ? (
+//                 <AdminDashboard
+//                   pageTitle="Dashboard"
+//                   description="Overview of all student records."
+//                 />
+//               )
+//               : <Navigate to="/superadmin" replace />
+//           }
+//         />
 
-//           <Route
-//             path="academic-info"
-//             element={
-//               <AdminDashboard
-//                 pageTitle="Academic Information"
-//                 description="Review students' academic performance and courses."
-//               />
-//             }
-//           />
+//         <Route
+//           path="/superadmin/students"
+//           element={
+//             isAdminLoggedIn
+//               ? (
+//                 <AdminDashboard
+//                   pageTitle="Students"
+//                   description="View and manage all enrolled students."
+//                 />
+//               )
+//               : <Navigate to="/superadmin" replace />
+//           }
+//         />
 
-//           <Route
-//             path="student-interest"
-//             element={
-//               <AdminDashboard
-//                 pageTitle="Student Interest"
-//                 description="Track student interests and extracurriculars."
-//               />
-//             }
-//           />
+//         <Route
+//           path="/superadmin/academic-info"
+//           element={
+//             isAdminLoggedIn
+//               ? (
+//                 <AdminDashboard
+//                   pageTitle="Academic Information"
+//                   description="Review students' academic performance and courses."
+//                 />
+//               )
+//               : <Navigate to="/superadmin" replace />
+//           }
+//         />
 
-//           <Route
-//             path="future-planning"
-//             element={
-//               <AdminDashboard
-//                 pageTitle="Future Planning"
-//                 description="Monitor students' future academic and career plans."
-//               />
-//             }
-//           />
+//         <Route
+//           path="/superadmin/student-interest"
+//           element={
+//             isAdminLoggedIn
+//               ? (
+//                 <AdminDashboard
+//                   pageTitle="Student Interest"
+//                   description="Track student interests and extracurriculars."
+//                 />
+//               )
+//               : <Navigate to="/superadmin" replace />
+//           }
+//         />
 
-//           <Route
-//             path="additional-info"
-//             element={
-//               <AdminDashboard
-//                 pageTitle="Additional Information"
-//                 description="View supplementary student data."
-//               />
-//             }
-//           />
+//         <Route
+//           path="/superadmin/future-planning"
+//           element={
+//             isAdminLoggedIn
+//               ? (
+//                 <AdminDashboard
+//                   pageTitle="Future Planning"
+//                   description="Monitor students' future academic and career plans."
+//                 />
+//               )
+//               : <Navigate to="/superadmin" replace />
+//           }
+//         />
 
-//           <Route
-//             path="*"
-//             element={
-//               <div className="p-8 text-center text-gray-500">
-//                 Page under construction...
-//               </div>
-//             }
-//           />
-//         </Route>
+//         <Route
+//           path="/superadmin/additional-info"
+//           element={
+//             isAdminLoggedIn
+//               ? (
+//                 <AdminDashboard
+//                   pageTitle="Additional Information"
+//                   description="View supplementary student data."
+//                 />
+//               )
+//               : <Navigate to="/superadmin" replace />
+//           }
+//         />
 
 //       </Routes>
 //     </BrowserRouter>
@@ -97,6 +116,7 @@
 
 
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { useEffect } from "react";
 
 import AdminDashboard from "../pages/AdminDashboard";
 import StudentFormPage from "../pages/StudentFormPage";
@@ -104,7 +124,21 @@ import AdminLogin from "../pages/SuperAdminLogin";
 
 function AppRoutes() {
 
-  const isAdminLoggedIn = localStorage.getItem("superAdminAuth");
+  // 🔥 STRICT LOGIN (always reset on refresh)
+  useEffect(() => {
+    sessionStorage.removeItem("superAdminAuth");
+  }, []);
+
+  // 🔐 Protected Route
+  const ProtectedRoute = ({ children }) => {
+    const isLoggedIn = sessionStorage.getItem("superAdminAuth") === "true";
+
+    if (!isLoggedIn) {
+      return <Navigate to="/superadmin" replace />;
+    }
+
+    return children;
+  };
 
   return (
     <BrowserRouter>
@@ -114,92 +148,80 @@ function AppRoutes() {
         <Route path="/" element={<StudentFormPage />} />
         <Route path="/form" element={<StudentFormPage directOpen />} />
 
-        {/* Super Admin Login */}
+        {/* Login */}
         <Route path="/superadmin" element={<AdminLogin />} />
 
-        {/* Admin Pages */}
+        {/* 🔐 Protected Routes */}
 
         <Route
           path="/superadmin/dashboard"
           element={
-            isAdminLoggedIn
-              ? (
-                <AdminDashboard
-                  pageTitle="Dashboard"
-                  description="Overview of all student records."
-                />
-              )
-              : <Navigate to="/superadmin" replace />
+            <ProtectedRoute>
+              <AdminDashboard
+                pageTitle="Dashboard"
+                description="Overview of all student records."
+              />
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/superadmin/students"
           element={
-            isAdminLoggedIn
-              ? (
-                <AdminDashboard
-                  pageTitle="Students"
-                  description="View and manage all enrolled students."
-                />
-              )
-              : <Navigate to="/superadmin" replace />
+            <ProtectedRoute>
+              <AdminDashboard
+                pageTitle="Students"
+                description="View and manage all enrolled students."
+              />
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/superadmin/academic-info"
           element={
-            isAdminLoggedIn
-              ? (
-                <AdminDashboard
-                  pageTitle="Academic Information"
-                  description="Review students' academic performance and courses."
-                />
-              )
-              : <Navigate to="/superadmin" replace />
+            <ProtectedRoute>
+              <AdminDashboard
+                pageTitle="Academic Information"
+                description="Review students' academic performance and courses."
+              />
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/superadmin/student-interest"
           element={
-            isAdminLoggedIn
-              ? (
-                <AdminDashboard
-                  pageTitle="Student Interest"
-                  description="Track student interests and extracurriculars."
-                />
-              )
-              : <Navigate to="/superadmin" replace />
+            <ProtectedRoute>
+              <AdminDashboard
+                pageTitle="Student Interest"
+                description="Track student interests and extracurriculars."
+              />
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/superadmin/future-planning"
           element={
-            isAdminLoggedIn
-              ? (
-                <AdminDashboard
-                  pageTitle="Future Planning"
-                  description="Monitor students' future academic and career plans."
-                />
-              )
-              : <Navigate to="/superadmin" replace />
+            <ProtectedRoute>
+              <AdminDashboard
+                pageTitle="Future Planning"
+                description="Monitor students' future academic and career plans."
+              />
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/superadmin/additional-info"
           element={
-            isAdminLoggedIn
-              ? (
-                <AdminDashboard
-                  pageTitle="Additional Information"
-                  description="View supplementary student data."
-                />
-              )
-              : <Navigate to="/superadmin" replace />
+            <ProtectedRoute>
+              <AdminDashboard
+                pageTitle="Additional Information"
+                description="View supplementary student data."
+              />
+            </ProtectedRoute>
           }
         />
 

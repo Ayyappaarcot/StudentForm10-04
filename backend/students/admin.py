@@ -149,7 +149,12 @@ admin.site.site_header = "School Data Administration"
 admin.site.site_title = "School Data Admin"
 admin.site.index_title = "Welcome to School Data Management Portal
 """
+
 from django.contrib import admin
+admin.site.site_header = "Super Admin Portal"
+admin.site.site_title = "Super Admin"
+admin.site.index_title = "Welcome to Super Admin Dashboard"
+
 from .models import (
     Student,
     AcademicInfo,

@@ -43,13 +43,24 @@ path('', lambda request: redirect('/api/')),
 
 
 ]
-"""
+# """
+# from django.contrib import admin
+# from django.urls import path, include
+
+# urlpatterns = [
+    
+#     path('admin/', admin.site.urls),
+#     path('api/students/', include('students.urls')),
+    
+
+# ]
+
 from django.contrib import admin
 from django.urls import path, include
+from students.views import superadmin_ui  # ✅
 
 urlpatterns = [
-
     path('admin/', admin.site.urls),
     path('api/students/', include('students.urls')),
-
+    path('superadmin/', superadmin_ui),  # ✅ NEW
 ]
