@@ -98,9 +98,9 @@ WSGI_APPLICATION = 'schooldata.wsgi.application'
 DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
-            'NAME': 'student_form',
+            'NAME': 'student_form1',
             'USER': 'postgres',
-            'PASSWORD': '2001',
+            'PASSWORD': 'Ayyappa@888',
             'HOST': 'localhost',
             'PORT': '5432',
         }
@@ -110,14 +110,6 @@ DATABASES = {
 
 
 # Switch to PostgreSQL for production
-
-
-
-
-
-
-
-
 
 
 

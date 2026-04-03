@@ -8,7 +8,7 @@ function StudentFormModal({ student, onClose, onSave }) {
     email: student?.email || "",
     mobile: student?.mobile || "",
     academic_info: {
-      college_code: student?.academic_info?.college_code || "",
+      college_Name: student?.academic_info?.college_Name || "",
       course: student?.academic_info?.course || "",
       academic_year: student?.academic_info?.academic_year || "",
       study_year: student?.academic_info?.study_year || "",
@@ -165,13 +165,13 @@ function StudentFormModal({ student, onClose, onSave }) {
                       {isEditing ? (
                         <input
                           type="text"
-                          name="college_code"
-                          value={formData.academic_info.college_code}
+                          name="college_Name"
+                          value={formData.academic_info.college_Name}
                           onChange={(event) => handleNestedInputChange("academic_info", event)}
                           className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                         />
                       ) : (
-                        <span className="text-sm text-gray-900">{student.academic_info?.college_code || "N/A"}</span>
+                        <span className="text-sm text-gray-900">{student.academic_info?.college_Name || "N/A"}</span>
                       )}
                     </div>
                     <div>

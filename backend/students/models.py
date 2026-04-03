@@ -14,7 +14,7 @@ class Student(models.Model):
 class AcademicInfo(models.Model):
     student = models.OneToOneField(Student, on_delete=models.CASCADE)
 
-    college_code = models.CharField(max_length=50)
+    college_Name = models.CharField(max_length=50)
     department = models.CharField(max_length=100)
     academic_year = models.CharField(max_length=20)
     year_of_study = models.CharField(max_length=10)
@@ -31,7 +31,6 @@ class CourseInterest(models.Model):
 
 class FuturePlans(models.Model):
     student = models.OneToOneField(Student, on_delete=models.CASCADE)
-
     plan_after_graduation = models.CharField(max_length=50)
     interested_in_abroad = models.BooleanField(default=False)
     preferred_country = models.CharField(max_length=100, null=True, blank=True)
@@ -44,3 +43,13 @@ class AdditionalInfo(models.Model):
     internship_completed = models.BooleanField(default=False)
     interested_in_internship = models.BooleanField(default=True)
     has_certifications = models.BooleanField(default=False)
+
+# MobileOTP
+
+class MobileOTP(models.Model):
+    mobile_number = models.CharField(max_length=15)
+    otp = models.CharField(max_length=6)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.mobile_number} - {self.otp}"

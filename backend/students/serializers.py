@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Student, AcademicInfo, CourseInterest, FuturePlans, AdditionalInfo
+from .models import Student, AcademicInfo, CourseInterest, FuturePlans, AdditionalInfo,MobileOTP
 
 # 1️⃣ Personal Info
 class StudentSerializer(serializers.ModelSerializer):
@@ -38,4 +38,11 @@ class AdditionalInfoSerializer(serializers.ModelSerializer):
      student = serializers.PrimaryKeyRelatedField(read_only=True) 
      class Meta:
         model = AdditionalInfo
+        fields = "__all__"
+
+# 6️⃣ Mobile OTP Serializer
+class MobileOTPSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = MobileOTP
         fields = "__all__"

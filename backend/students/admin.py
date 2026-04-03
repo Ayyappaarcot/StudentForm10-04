@@ -29,7 +29,7 @@ class StudentAdmin(admin.ModelAdmin):
     # Search fields
     search_fields = [
         'full_name', 'father_name', 'email', 'mobile_number',
-        'college_code', 'preferred_country'
+        'college_Name', 'preferred_country'
     ]
     
     # Ordering
@@ -49,7 +49,7 @@ class StudentAdmin(admin.ModelAdmin):
             'classes': ('wide',),
         }),
         ('Academic Information', {
-            'fields': ('college_code', 'department', 'academic_year', 'year_of_study', 'cgpa'),
+            'fields': ('college_Name', 'department', 'academic_year', 'year_of_study', 'cgpa'),
             'classes': ('wide',),
         }),
         ('Course Interest & Skills', {
@@ -118,7 +118,7 @@ class StudentAdmin(admin.ModelAdmin):
         for student in queryset:
             writer.writerow([
                 student.id, student.full_name, student.father_name,
-                student.email, student.mobile_number, student.college_code,
+                student.email, student.mobile_number, student.college_Name,
                 student.department, student.academic_year, student.year_of_study,
                 student.cgpa, student.get_plan_after_graduation_display(),
                 student.get_career_goal_type_display(),
@@ -160,7 +160,8 @@ from .models import (
     AcademicInfo,
     CourseInterest,
     FuturePlans,
-    AdditionalInfo
+    AdditionalInfo,
+    MobileOTP
 )
 
 
@@ -184,13 +185,13 @@ class AcademicInfoAdmin(admin.ModelAdmin):
     list_display = (
         "id",
         "student",
-        "college_code",
+        "college_Name",
         "department",
         "academic_year",
         "year_of_study",
         "cgpa",
     )
-    search_fields = ("student__full_name", "college_code", "department")
+    search_fields = ("student__full_name", "college_Name", "department")
     list_filter = ("department", "academic_year")
 
 
@@ -234,3 +235,24 @@ class AdditionalInfoAdmin(admin.ModelAdmin):
         "has_certifications",
     )
     search_fields = ("student__full_name",)
+
+@admin.register(MobileOTP)
+class MobileOTPAdmin(admin.ModelAdmin):
+
+    list_display = (
+        "id",
+        "mobile_number",
+        "otp",
+        "created_at",
+    )
+
+    search_fields = (
+        "mobile_number",
+        "otp",
+    )
+
+    list_filter = (
+        "created_at",
+    )
+
+    ordering = ("-created_at",)

@@ -247,7 +247,7 @@ class DashboardStatsView(APIView):
 
         total_students = Student.objects.count()
 
-        total_colleges = AcademicInfo.objects.values("college_code").distinct().count()
+        total_colleges = AcademicInfo.objects.values("college_Name").distinct().count()
 
         total_departments = AcademicInfo.objects.values("department").distinct().count()
 
@@ -311,7 +311,7 @@ def download_students_excel(request):
             s.mobile_number,
             s.gender,
 
-            academic.college_code if academic else "",
+            academic.college_Name if academic else "",
             academic.department if academic else "",
             academic.academic_year if academic else "",
             academic.year_of_study if academic else "",
@@ -592,7 +592,7 @@ class DashboardStatsView(APIView):
 
         total_students = Student.objects.count()
 
-        total_colleges = AcademicInfo.objects.values("college_code").distinct().count()
+        total_colleges = AcademicInfo.objects.values("college_Name").distinct().count()
 
         total_departments = AcademicInfo.objects.values("department").distinct().count()
 
@@ -657,7 +657,7 @@ def download_students_excel(request):
             s.mobile_number,
             s.gender,
 
-            academic.college_code if academic else "",
+            academic.college_Name if academic else "",
             academic.department if academic else "",
             academic.academic_year if academic else "",
             academic.year_of_study if academic else "",
@@ -1099,6 +1099,12 @@ class SendOTPView(APIView):
         # generate OTP
         otp = random.randint(100000, 999999)
         print("NEW OTP:", otp)
+        from .models import MobileOTP
+
+        MobileOTP.objects.create(
+            mobile_number=phone,
+            otp=otp
+        )
 
         otp_store[phone] = {
             "otp": otp,

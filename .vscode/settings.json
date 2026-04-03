@@ -61,5 +61,5 @@
   },
   "python.testing.pytestEnabled": false,
   "python.testing.unittestEnabled": false,
-  "workbench.colorTheme": "Default Dark+"
+  "workbench.colorTheme": "Dark+"
 }
