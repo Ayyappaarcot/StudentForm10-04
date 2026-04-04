@@ -30,5 +30,5 @@ urlpatterns = [
      path("download-excel/", download_students_excel),
      path("send-otp/", SendOTPView.as_view()),
      path("verify-otp/", VerifyOTPView.as_view()),
-    path('superadmin/', superadmin_ui),
+    
 ]

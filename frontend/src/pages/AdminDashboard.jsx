@@ -1,12 +1,12 @@
 /* eslint-disable react-hooks/set-state-in-effect */
-import { useCallback, useEffect, useMemo, useState } from "react";
 import axios from "axios";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useOutletContext } from "react-router-dom";
+import AdminFilters from "../components/admin/AdminFilters";
 import StudentFormModal from "../components/admin/StudentFormModal";
 import StudentTable from "../components/admin/StudentTable";
-import mockStudentsSeed from "../data/mockstudent";
 import Sidebar from "../components/layout/Sidebar";
-import AdminFilters from "../components/admin/AdminFilters";
+import mockStudentsSeed from "../data/mockstudent";
 
 const PAGE_SIZE = 5;
 
@@ -16,11 +16,13 @@ function normalize(value) {
 
 function applyLocalFilters(students, filters) {
   return students.filter((student) => {
+
     const fullName = normalize(student.full_name);
     const email = normalize(student.email);
-    const mobile = normalize(student.mobile);
+    const mobile = normalize(student.mobile_number);
 
     if (filters.search) {
+
       const query = normalize(filters.search);
 
       if (
@@ -32,7 +34,35 @@ function applyLocalFilters(students, filters) {
       }
     }
 
+    if (filters.department) {
+      if (
+        normalize(student.department) !==
+        normalize(filters.department)
+      ) {
+        return false;
+      }
+    }
+
+    if (filters.year_of_study) {
+      if (
+        normalize(student.year_of_study) !==
+        normalize(filters.year_of_study)
+      ) {
+        return false;
+      }
+    }
+
+    if (filters.plan_after_graduation) {
+      if (
+        normalize(student.plan_after_graduation) !==
+        normalize(filters.plan_after_graduation)
+      ) {
+        return false;
+      }
+    }
+
     return true;
+
   });
 }
 
@@ -52,16 +82,15 @@ function AdminDashboard({
 const [filters, setFilters] = useState({
   search: "",
   full_name: "",
-  mobile: "",
+  mobile_number: "",
   cgpa: "",
   department: "",
   year_of_study: "",
   plan_after_graduation: "",
-  career_goal: "",
-  abroad_interest: "",
+  career_goal_type: "",
   internship_completed: "",
-  internship_interest: "",
-  certification: "",
+  interested_in_internship: "",
+  has_certifications: "",
 });
 
 
@@ -139,7 +168,7 @@ const [filters, setFilters] = useState({
   useEffect(() => {
 
     axios
-      .get("https://justklick.co.in/api/students/dashboard/")
+      .get("http://127.0.0.1:8000/api/students/dashboard/")
       .then((res) => setStats(res.data))
       .catch((err) => console.error(err));
 
@@ -203,7 +232,7 @@ useEffect(() => {
       });
 
       const response = await axios.get(
-        `https://justklick.co.in/api/students/admin/students/?${params.toString()}`
+        `http://127.0.0.1:8000/api/students/admin/students/?${params.toString()}`
       );
 
       const results = response.data.results || response.data || [];
@@ -263,7 +292,7 @@ useEffect(() => {
     try {
 
       await axios.delete(
-        `https://justklick.co.in/api/students/admin/students/${studentId}/`
+        `http://127.0.0.1:8000/api/students/admin/students/${studentId}/`
       );
 
       fetchStudents();
@@ -286,7 +315,7 @@ useEffect(() => {
     try {
 
       const response = await axios.get(
-        "https://justklick.co.in/api/students/download-excel/",
+        "http://127.0.0.1:8000/api/students/download-excel/",
         { responseType: "blob" }
       );
 

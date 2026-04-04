@@ -15,7 +15,10 @@ const validateForm = (data) => {
   if (!data.fullName.trim()) errors.fullName = "Full Name is required"
   if (!data.fatherName.trim()) errors.fatherName = "Father's Name is required"
   
-  if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+if (!data.email.trim()) {
+  errors.email = "Email is required"
+}
+else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
   errors.email = "Invalid email format"
 }
   if (!data.mobileNumber.trim()) {
@@ -90,8 +93,10 @@ const createInitialFormData = (mobileNumber = '') => ({
 
   // Academic Information
   collegeName: '',
-  department: '',
-  academicYear: '',
+department: '',
+departmentOther: '',
+academicYear: '',
+academicYearOther: '',
   yearOfStudy: '',
   cgpa: '',
 
@@ -101,15 +106,17 @@ const createInitialFormData = (mobileNumber = '') => ({
   skillsToDevelop: [],
 
   // Future Plans
-  planAfterGraduation: '',
-  interestedInAbroad: '',
-  preferredCountry: '',
-  careerGoalType: '',
+planAfterGraduation: '',
+planAfterGraduationDetail: '',
+planAfterGraduationOther: '',
+careerGoalType: '',
 
-  // Additional Information
-  internshipCompleted: '',
-  interestedInInternship: '',
-  hasCertifications: ''
+// Additional Information
+internshipCompleted: '',
+interestedInInternship: '',
+internshipCourse: '',
+internshipCourseOther: '',
+hasCertifications: '',
 })
 
 // ============================================
@@ -491,44 +498,99 @@ const handleNext = () => {
   let errors = {}
 
   // STEP 1 validation
-  if (step === 1) {
-    if (!formData.fullName.trim()) errors.fullName = "Full Name is required"
+  // STEP 1 validation
+if (step === 1) {
 
-    if (!formData.fatherName.trim()) errors.fatherName = "Father name is required"
+  if (!formData.fullName.trim())
+    errors.fullName = "Full Name is required"
 
-    if (formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-  errors.email = "Invalid email format"
-}
+  if (!formData.fatherName.trim())
+    errors.fatherName = "Father name is required"
 
-    if (!/^[6-9]\d{9}$/.test(formData.mobileNumber)) {
-      errors.mobileNumber = "Mobile number must start with 6,7,8,9 and be 10 digits"
-    }
-
-    if (!formData.gender) errors.gender = "Gender is required"
+  // ✅ ADD THIS BLOCK
+  if (!formData.email.trim()) {
+    errors.email = "Email is required"
+  } 
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+    errors.email = "Invalid email format"
   }
 
+  if (!/^[6-9]\d{9}$/.test(formData.mobileNumber)) {
+    errors.mobileNumber =
+      "Mobile number must start with 6,7,8,9 and be 10 digits"
+  }
+
+  if (!formData.gender)
+    errors.gender = "Gender is required"
+}
   // STEP 2 validation
   if (step === 2) {
     if (!formData.collegeName.trim()) errors.collegeName = "College Name is required"
     if (!formData.department) errors.department = "Department is required"
     if (!formData.academicYear) errors.academicYear = "Academic year required"
     if (!formData.yearOfStudy) errors.yearOfStudy = "Year of study required"
+    if (
+formData.department === "Other" &&
+!formData.departmentOther
+) {
+errors.departmentOther = "Enter department name"
+}
+
+if (
+formData.academicYear === "Other" &&
+!formData.academicYearOther
+) {
+errors.academicYearOther = "Enter academic year"
+}
     if (!formData.cgpa) errors.cgpa = "CGPA required"
   }
 
   // STEP 4 validation
-  if (step === 4) {
-    if (!formData.planAfterGraduation) errors.planAfterGraduation = "Plan required"
-    // if (!formData.interestedInAbroad) errors.interestedInAbroad = "Select option"
+  if (step === 4) {if (!formData.planAfterGraduation)
+errors.planAfterGraduation = "Plan required"
+
+if (
+formData.planAfterGraduation &&
+selectOptions.planAfterGraduationDetail[
+formData.planAfterGraduation
+] &&
+!formData.planAfterGraduationDetail
+)
+errors.planAfterGraduationDetail = "Select details"
+
+if (
+formData.planAfterGraduationDetail === "OTHERS" &&
+!formData.planAfterGraduationOther
+)
+errors.planAfterGraduationOther = "Please specify details"
     if (!formData.careerGoalType) errors.careerGoalType = "Career goal required"
   }
 
   // STEP 5 validation
   if (step === 5) {
-    if (!formData.internshipCompleted) errors.internshipCompleted = "Select option"
-    // if (!formData.interestedInInternship) errors.interestedInInternship = "Select option"
-    if (!formData.hasCertifications) errors.hasCertifications = "Select option"
-  }
+
+if (!formData.internshipCompleted)
+errors.internshipCompleted = "Select option"
+
+if (!formData.interestedInInternship)
+errors.interestedInInternship = "Select option"
+
+if (
+formData.interestedInInternship === "Yes" &&
+!formData.internshipCourse
+)
+errors.internshipCourse = "Select course"
+
+if (
+formData.internshipCourse === "OTHERS" &&
+!formData.internshipCourseOther
+)
+errors.internshipCourseOther = "Enter course name"
+
+if (!formData.hasCertifications)
+errors.hasCertifications = "Select option"
+
+}
 
   if (Object.keys(errors).length > 0) {
     setFormErrors(errors)
@@ -587,9 +649,7 @@ return (
         </div>
       </div>
 
-      <h2 className="text-2xl font-bold text-gray-800 mb-2">
-        Form Submitted!
-      </h2>
+   
 
       <p className="text-gray-500">
         Your details have been successfully submitted.
@@ -695,7 +755,7 @@ return (
                 name="email"
                 value={formData.email}
                 onChange={onFieldChange}
-                // required
+                required
                 className={inputClass}
                 placeholder="example@email.com"
                 error={formErrors.email} 
@@ -768,7 +828,7 @@ return (
               />
             </div>
 
-            <div>
+            <div className="flex flex-col gap-3">
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 Department / Course <span className="text-red-500">*</span>
               </label>
@@ -781,9 +841,27 @@ return (
                 className={selectClass}
                 error={formErrors.department}
               />
+              {formData.department === "Other" && (
+
+<div className="flex flex-col gap-3">
+<label className="block text-sm font-medium text-gray-700 mb-2">
+Please specify department
+</label>
+
+<TextInput
+name="departmentOther"
+value={formData.departmentOther}
+onChange={onFieldChange}
+className={selectClass}
+placeholder="Enter department"
+error={formErrors.departmentOther}
+/>
+
+</div>
+)}
             </div>
 
-            <div>
+            <div className="flex flex-col gap-3">
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 Academic Year <span className="text-red-500">*</span>
               </label>
@@ -796,6 +874,24 @@ return (
                 className={selectClass}
                  error={formErrors.academicYear}
               />
+              {formData.academicYear === "Other" && (
+
+<div className="flex flex-col gap-3">
+
+<label className="block text-sm font-medium text-gray-700 mb-2">
+Please specify academic year
+</label>
+<TextInput
+name="academicYearOther"
+value={formData.academicYearOther}
+onChange={onFieldChange}
+className={selectClass}
+placeholder="Enter academic year"
+error={formErrors.academicYearOther}
+/>
+
+</div>
+)}
             </div>
 
             <div>
@@ -866,73 +962,94 @@ return (
 
         {/* Section 4: Future Plans */}
        
-        {step === 4 && (
+      {step === 4 && (
 <div className="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
-          <SectionHeader number={4} title="Future Plans" colorClass="orange" />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Plan After Graduation <span className="text-red-500">*</span>
-              </label>
-              <SelectInput
-                name="planAfterGraduation"
-                value={formData.planAfterGraduation}
-                onChange={onFieldChange}
-                options={selectOptions.planAfterGraduation}
-                required
-                className={futureSelectClass}
-                error={formErrors.planAfterGraduation}
-              />
-            </div>
+<SectionHeader number={4} title="Future Plans" colorClass="orange" />
 
-{/* 
-            <RadioGroup
-              label="Interested in Going Abroad?"
-              name="interestedInAbroad"
-              options={['Yes', 'No', 'Maybe']}
-              selectedValue={formData.interestedInAbroad}
-              onChange={onFieldChange}
-              required
-              colorClass="orange"
-              error={formErrors.interestedInAbroad}
-            />
+<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Preferred Country (If Abroad)
-              </label>
-              <SelectInput
-                name="preferredCountry"
-                value={formData.preferredCountry}
-                onChange={onFieldChange}
-                options={selectOptions.preferredCountry}
-                className={futureSelectClass}
-                disabled={formData.interestedInAbroad === 'No'}
-              />
-            </div>
- */}
-  
+<div className="flex flex-col gap-3">
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Career Goal Type <span className="text-red-500">*</span>
-              </label>
-              <SelectInput
-                name="careerGoalType"
-                value={formData.careerGoalType}
-                onChange={onFieldChange}
-                options={selectOptions.careerGoalType}
-                required
-                className={futureSelectClass}
-                  error={formErrors.careerGoalType}
+<label className="block text-sm font-medium text-gray-700 mb-2">
+Plan After Graduation <span className="text-red-500">*</span>
+</label>
 
-              />
-            </div>
-          </div>
-        </div>
-        )}
+<SelectInput
+name="planAfterGraduation"
+value={formData.planAfterGraduation}
+onChange={onFieldChange}
+options={selectOptions.planAfterGraduation}
+required
+className={futureSelectClass}
+error={formErrors.planAfterGraduation}
+/>
 
+{formData.planAfterGraduation &&
+selectOptions.planAfterGraduationDetail[
+formData.planAfterGraduation
+] && (
+<>
+<label className="block text-sm font-medium text-gray-700 mb-2">
+Select Details
+</label>
+
+<SelectInput
+name="planAfterGraduationDetail"
+value={formData.planAfterGraduationDetail}
+onChange={onFieldChange}
+options={
+selectOptions.planAfterGraduationDetail[
+formData.planAfterGraduation
+]
+}
+className={futureSelectClass}
+/>
+</>
+)}
+
+{formData.planAfterGraduationDetail === "OTHERS" && (
+<>
+<label className="block text-sm font-medium text-gray-700 mb-2">
+Please specify
+</label>
+
+<TextInput
+name="planAfterGraduationOther"
+value={formData.planAfterGraduationOther}
+onChange={onFieldChange}
+className={futureSelectClass}
+placeholder="Enter details"
+error={formErrors.planAfterGraduationOther}
+/>
+</>
+)}
+
+</div>
+
+
+<div>
+
+<label className="block text-sm font-medium text-gray-700 mb-2">
+Career Goal Type <span className="text-red-500">*</span>
+</label>
+
+<SelectInput
+name="careerGoalType"
+value={formData.careerGoalType}
+onChange={onFieldChange}
+options={selectOptions.careerGoalType}
+required
+className={futureSelectClass}
+error={formErrors.careerGoalType}
+/>
+
+</div>
+
+</div>
+
+</div>
+)}
         {/* Section 5: Additional Information */}
     
         {step === 5 && (
@@ -950,7 +1067,7 @@ return (
               colorClass="teal"
             />
 
-            {/* <RadioGroup
+            <RadioGroup
               label="Interested in Internship Opportunities?"
               name="interestedInInternship"
               options={['Yes', 'No']}
@@ -958,7 +1075,44 @@ return (
               onChange={onFieldChange}
               required
               colorClass="teal"
-            /> */}
+            />
+            {formData.interestedInInternship === "Yes" && (
+
+<div className="flex flex-col gap-3">
+
+<label className="block text-sm font-medium text-gray-700 mb-2">
+Select Internship Course
+</label>
+
+<SelectInput
+name="internshipCourse"
+value={formData.internshipCourse}
+onChange={onFieldChange}
+options={selectOptions.internshipCourses}
+className={futureSelectClass}
+/>
+
+{formData.internshipCourse === "OTHERS" && (
+
+<>
+<label className="block text-sm font-medium text-gray-700 mb-2">
+Please specify course
+</label>
+
+<TextInput
+name="internshipCourseOther"
+value={formData.internshipCourseOther}
+onChange={onFieldChange}
+className={futureSelectClass}
+placeholder="Enter course name"
+error={formErrors.internshipCourseOther}
+/>
+</>
+)}
+
+</div>
+
+)}
 
             <RadioGroup
               label="Have Certifications?"
@@ -1036,7 +1190,7 @@ Submitting...
       </form>
 
       {/* Footer */}
-      <div className="text-center text-gray-500 text-sm mt-4">
+      <div className="text-center text-gray-500 text-sm mt-3">
         <p>© 2026 Student Details Form. All rights reserved.</p>
       </div>
     </div>
@@ -1142,21 +1296,42 @@ function App({ directOpen = false }) {
   // Stable Event Handlers with useCallback
   // ============================================
   const handleFieldChange = useCallback((e) => {
-  let { name, value } = e.target
 
-  if (name === "fullName" || name === "fatherName" || name === "collegeName") {
-    value = value.replace(/[^a-zA-Z\s]/g, '')
-  }
+let { name, value } = e.target
 
-  if (name === "mobileNumber") {
-    value = value.replace(/\D/g, '').slice(0, 10)
-  }
+if (name === "fullName" || name === "fatherName" || name === "collegeName") {
+value = value.replace(/[^a-zA-Z\s]/g, '')
+}
 
-  dispatchForm({
-    type: 'SET_FIELD',
-    field: name,
-    value
-  })
+if (name === "mobileNumber") {
+value = value.replace(/\D/g, '').slice(0, 10)
+}
+
+dispatchForm({
+type: 'SET_FIELD',
+field: name,
+value
+})
+
+// reset dependent fields automatically
+
+if (name === "planAfterGraduation") {
+dispatchForm({ type: 'SET_FIELD', field: "planAfterGraduationDetail", value: "" })
+dispatchForm({ type: 'SET_FIELD', field: "planAfterGraduationOther", value: "" })
+}
+
+if (name === "internshipCourse") {
+dispatchForm({ type: 'SET_FIELD', field: "internshipCourseOther", value: "" })
+}
+
+if (name === "department") {
+dispatchForm({ type: 'SET_FIELD', field: "departmentOther", value: "" })
+}
+
+if (name === "academicYear") {
+dispatchForm({ type: 'SET_FIELD', field: "academicYearOther", value: "" })
+}
+
 }, [])
 
   const handleCheckboxChange = useCallback((e, fieldName) => {
@@ -1317,39 +1492,11 @@ if (Object.keys(errors).length > 0) {
         ...formData,
         interestedInAbroad: formData.interestedInAbroad === 'Yes',
         internshipCompleted: formData.internshipCompleted === 'Yes',
-        // interestedInInternship: formData.interestedInInternship === 'Yes',
+        interestedInInternship: formData.interestedInInternship === 'Yes',
         hasCertifications: formData.hasCertifications === 'Yes',
         cgpa: parseFloat(formData.cgpa) || 0,
       }
-// const personalRes = await fetch(`${API_BASE_URL}/personal/`, {
-//   method: 'POST',
-//   headers: { 'Content-Type': 'application/json' },
-//   body: JSON.stringify({
-//     full_name: formData.fullName,
-//     father_name: formData.fatherName,
-//     email: formData.email,
-//     mobile_number: formData.mobileNumber,
-//     gender: formData.gender
-//   }),
-// })
 
-
-// if (!personalRes.ok) {
-//   const errorData = await personalRes.json()
-
-//   if (errorData.email) {
-//     setFormErrors(prev => ({
-//       ...prev,
-//       email: errorData.email[0]
-//     }))
-//     setIsSubmitting(false)
-//     return
-//   }
-
-//   throw new Error('Failed to submit personal info')
-// }
-
-// const personalData = await personalRes.json()
 const personalRes = await fetch(`${API_BASE_URL}/personal/`, {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
@@ -1393,9 +1540,15 @@ const academicRes = await fetch(`${API_BASE_URL}/academic/`, {
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({
     student: studentId,
-    college_Name: formData.collegeName,
-    department: formData.department,
-    academic_year: formData.academicYear,
+    college_name: formData.collegeName,
+department:
+formData.department === "Other"
+? formData.departmentOther
+: formData.department,   
+academic_year:
+formData.academicYear === "Other"
+? formData.academicYearOther
+: formData.academicYear,
     year_of_study: formData.yearOfStudy,
     cgpa: parseFloat(formData.cgpa) || 0
   }),
@@ -1431,12 +1584,14 @@ const futureRes = await fetch(`${API_BASE_URL}/future-plans/`, {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({
-    student: studentId,
-    plan_after_graduation: formData.planAfterGraduation,
-    interested_in_abroad: formData.interestedInAbroad === 'Yes',
-    preferred_country: formData.preferredCountry,
-    career_goal_type: formData.careerGoalType
-  }),
+student: studentId,
+plan_after_graduation: formData.planAfterGraduation,
+plan_after_graduation_detail:
+formData.planAfterGraduationDetail === "OTHERS"
+? formData.planAfterGraduationOther
+: formData.planAfterGraduationDetail,
+career_goal_type: formData.careerGoalType
+}),
 })
 
 if (!futureRes.ok) {
@@ -1450,18 +1605,24 @@ const additionalRes = await fetch(`${API_BASE_URL}/additional/`, {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({
-    student: studentId,
-    internship_completed: formData.internshipCompleted === 'Yes',
-    // interested_in_internship: formData.interestedInInternship === 'Yes',
-    has_certifications: formData.hasCertifications === 'Yes'
-  }),
+student: studentId,
+internship_completed: formData.internshipCompleted === 'Yes',
+interested_in_internship: formData.interestedInInternship === 'Yes',
+
+internship_course:
+formData.internshipCourse === "OTHERS"
+? formData.internshipCourseOther
+: formData.internshipCourse,
+
+has_certifications: formData.hasCertifications === 'Yes'
+}),
 })
 
 if (!additionalRes.ok) {
   const errorData = await additionalRes.json()
   throw new Error(errorData.message || 'Failed to submit additional info')
 }
-      
+   
       // setSubmitted(true)
       // handleReset()
       // setTimeout(() => setSubmitted(false), 5000)
@@ -1529,7 +1690,7 @@ setTimeout(() => {
       { value: 'Higher Studies Abroad', label: 'Higher Studies Abroad' },
       { value: 'Job in India', label: 'Job in India' },
       { value: 'Job Abroad', label: 'Job Abroad' },
-      { value: 'Start a Business', label: 'Start a Business' },
+      // { value: 'Start a Business', label: 'Start a Business' },
       { value: 'Competitive Exams', label: 'Competitive Exams' },
       { value: 'Not Decided', label: 'Not Decided' }
     ],
@@ -1550,7 +1711,66 @@ setTimeout(() => {
       { value: 'Government Sector', label: 'Government Sector' },
       { value: 'Business / Startup', label: 'Business / Startup' },
       { value: 'Undecided', label: 'Undecided' }
-    ]
+    ],
+    internshipCourses: [
+{ value: '', label: 'Select Course' },
+{ value: 'JAVA', label: 'JAVA' },
+{ value: 'PYTHON', label: 'PYTHON' },
+{ value: 'AI', label: 'AI' },
+{ value: 'OTHERS', label: 'OTHERS' }
+],
+    planAfterGraduationDetail: {
+  "Higher Studies in India": [
+    { value: '', label: 'Select City' },
+    { value: 'DELHI', label: 'DELHI' },
+    { value: 'MUMBAI', label: 'MUMBAI' },
+    { value: 'PUNE', label: 'PUNE' },
+    { value: 'KOLKATA', label: 'KOLKATA' },
+    { value: 'HYDERABAD', label: 'HYDERABAD' },
+    { value: 'OTHERS', label: 'OTHERS' }
+  ],
+
+  "Higher Studies Abroad": [
+    { value: '', label: 'Select City' },
+    { value: 'SEOUL', label: 'SEOUL, SOUTH KOREA' },
+    { value: 'TOKYO', label: 'TOKYO, JAPAN' },
+    { value: 'LONDON', label: 'LONDON, UK' },
+    { value: 'MUNICH', label: 'MUNICH, GERMANY' },
+    { value: 'BERLIN', label: 'BERLIN, GERMANY' },
+    { value: 'PARIS', label: 'PARIS, FRANCE' },
+    { value: 'OTHERS', label: 'OTHERS' }
+  ],
+
+  "Job in India": [
+    { value: '', label: 'Select City' },
+    { value: 'DELHI', label: 'DELHI' },
+    { value: 'MUMBAI', label: 'MUMBAI' },
+    { value: 'PUNE', label: 'PUNE' },
+    { value: 'HYDERABAD', label: 'HYDERABAD' },
+    { value: 'BENGALURU', label: 'BENGALURU' },
+    { value: 'CHENNAI', label: 'CHENNAI' },
+    { value: 'OTHERS', label: 'OTHERS' }
+  ],
+
+  "Job Abroad": [
+    { value: '', label: 'Select Country' },
+    { value: 'US', label: 'US' },
+    { value: 'UK', label: 'UK' },
+    { value: 'GERMANY', label: 'GERMANY' },
+    { value: 'SINGAPORE', label: 'SINGAPORE' },
+    { value: 'ROMANIA', label: 'ROMANIA' },
+    { value: 'AUSTRALIA', label: 'AUSTRALIA' },
+    { value: 'OTHERS', label: 'OTHERS' }
+  ],
+
+  "Competitive Exams": [
+    { value: '', label: 'Select Exam Type' },
+    { value: 'GROUPS', label: 'GROUPS' },
+    { value: 'BANKING', label: 'BANKING' },
+    { value: 'OTHERS', label: 'OTHERS' }
+  ]
+},
+
   }), [])
 
   const checkboxOptions = useMemo(() => ({

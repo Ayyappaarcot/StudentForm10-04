@@ -62,5 +62,5 @@ from students.views import superadmin_ui  # ✅
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/students/', include('students.urls')),
-    path('superadmin/', superadmin_ui),  # ✅ NEW
+    path('superadmin/dashboard/', superadmin_ui),
 ]
